@@ -275,6 +275,11 @@ class Validator(object):
                     errors[('data_anonymized',)].append(_("Daten mit Personenbezug müssen entweder einer Sonderregelung unterliegen, oder vor der Veröffentlichung anonymisiert werden."))
 
     def not_empty_customizable(self, key, data, errors, context):
+        '''
+        A version of the standard `not_empty` validator that will modify its error message
+        based on `key`. If there is no specific error message defined for `key`, the
+        standard 'Missing value' will be used.
+        '''
         value = data.get(key)
         valid_values = [False, 0, 0.0]
 
