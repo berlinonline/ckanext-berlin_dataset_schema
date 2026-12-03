@@ -22,12 +22,12 @@
 -->
 
 <!-- We update the version when there is a backward-incompatible change to this
-schema. In this case the version should be set to the next CKAN version number.
-(x.y but not x.y.z since it needs to be a float) -->
-<schema name="ckan" version="2.9">
+schema. We used to use the `version` attribute for this but this is an internal
+attribute that should not be used so starting from CKAN 2.10 we use the `name`
+attribute with the form `ckan-X.Y` -->
+<schema name="ckan-2.12" version="1.6">
 
 <types>
-
     <fieldType name="string" class="solr.StrField" sortMissingLast="true" omitNorms="true"/>
     <fieldType name="boolean" class="solr.BoolField" sortMissingLast="true" omitNorms="true"/>
     <fieldtype name="binary" class="solr.BinaryField"/>
@@ -48,9 +48,6 @@ schema. In this case the version should be set to the next CKAN version number.
     <fieldType name="pfloats" class="solr.FloatPointField" positionIncrementGap="0" multiValued="true"/>
     <fieldType name="plongs" class="solr.LongPointField" positionIncrementGap="0" multiValued="true"/>
     <fieldType name="pdoubles" class="solr.DoublePointField" positionIncrementGap="0" multiValued="true"/>
-
-
-
 
     <fieldType name="text" class="solr.TextField" positionIncrementGap="100">
         <analyzer type="index">
@@ -87,9 +84,6 @@ schema. In this case the version should be set to the next CKAN version number.
             <filter class="solr.LowerCaseFilterFactory"/>
         </analyzer>
     </fieldType>
-
-
-
 
     <fieldType name="text_ngram" class="solr.TextField" positionIncrementGap="100">
       <analyzer type="index">
@@ -128,8 +122,6 @@ schema. In this case the version should be set to the next CKAN version number.
     <field name="maintainer_email" type="text_general" indexed="true" stored="true" />
     <field name="license" type="string" indexed="true" stored="true" />
     <field name="license_id" type="string" indexed="true" stored="true" />
-    <field name="ratings_count" type="int" indexed="true" stored="false" />
-    <field name="ratings_average" type="float" indexed="true" stored="false" />
     <field name="tags" type="string" indexed="true" stored="true" multiValued="true"/>
     <field name="groups" type="string" indexed="true" stored="true" multiValued="true"/>
     <field name="organization" type="string" indexed="true" stored="true" multiValued="false"/>
@@ -170,11 +162,6 @@ schema. In this case the version should be set to the next CKAN version number.
          (rather than text type).  This allows us to sort on the titleString -->
     <field name="title_string" type="string" indexed="true" stored="false" />
 
-    <!-- Copy the author field into authorString, and treat as a string
-            (rather than text_general). This allows to use author as a facet for search. -->
-
-    <field name="author_string" type="string" indexed="true" stored="false" />
-
     <field name="data_dict" type="string" indexed="false" stored="true" />
     <field name="validated_data_dict" type="string" indexed="false" stored="true" />
 
@@ -189,9 +176,6 @@ schema. In this case the version should be set to the next CKAN version number.
 </fields>
 
 <uniqueKey>index_id</uniqueKey>
-<!-- nachfolgende einstellungen wurden als inkompatibel zu SolR Version 8 angezeigt und mussten deaktiviert werden --> 
-<!-- <defaultSearchField>text</defaultSearchField> -->
-<!-- <solrQueryParser defaultOperator="AND"/> -->
 
 <copyField source="url" dest="urls"/>
 <copyField source="title" dest="title_ngram"/>
@@ -215,7 +199,5 @@ schema. In this case the version should be set to the next CKAN version number.
 <copyField source="res_description" dest="text"/>
 <copyField source="maintainer" dest="text"/>
 <copyField source="author" dest="text"/>
-
-<copyField source="author" dest="author_string"/>
 
 </schema>
